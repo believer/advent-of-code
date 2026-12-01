@@ -3,7 +3,6 @@ package main
 import (
 	"cmp"
 	"fmt"
-	"maps"
 	"slices"
 
 	"github.com/believer/aoc-utils/files"
@@ -25,29 +24,29 @@ func part2(name string) int {
 
 func calculate(name string, isReverse bool) int {
 	lines := files.ReadLines(name)
-	values := make(map[string]int)
+
+	// IDs are at most three digits, so the ID can be the index
+	var counts [1000]int
+	var ids []int
 
 	for _, l := range lines {
-		if _, ok := values[l]; ok {
-			values[l]++
-		} else {
-			values[l] = 1
+		id := utils.MustIntFromString(l)
+
+		if counts[id] == 0 {
+			ids = append(ids, id)
 		}
+
+		counts[id]++
 	}
 
-	ids := slices.Collect(maps.Keys(values))
-	slices.SortFunc(ids, func(a, b string) int {
-		return cmp.Or(cmp.Compare(values[b], values[a]), cmp.Compare(a, b))
+	slices.SortFunc(ids, func(a, b int) int {
+		return cmp.Or(cmp.Compare(counts[b], counts[a]), cmp.Compare(a, b))
 	})
 
+	// Part 2 - Least common
 	if isReverse {
 		slices.Reverse(ids)
 	}
 
-	total := 1
-	for _, id := range ids[:3] {
-		total *= utils.MustIntFromString(id)
-	}
-
-	return total
+	return utils.Prod(ids[:3])
 }
