@@ -207,7 +207,7 @@ pub fn solve_part_02(input: &Input) -> u64 {
     let feed = input
         .modules
         .values()
-        .find(|module| module.outputs.contains(&"rx".to_string()))
+        .find(|module| module.outputs.iter().any(|output| output == "rx"))
         .unwrap();
 
     // Find the modules that feed into the module, "hp", that feeds into "rx".
