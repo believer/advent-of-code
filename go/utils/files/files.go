@@ -35,9 +35,13 @@ func Ints(name string) [][]int {
 	return result
 }
 
-// Read reads a file and returns a string containing the entire file
+// Read reads a file and returns a string containing the entire file,
+// without a single trailing newline
 func Read(name string) string {
-	return readFile(name, callerFile())
+	s := readFile(name, callerFile())
+	s = strings.TrimSuffix(s, "\n")
+
+	return strings.TrimSuffix(s, "\r")
 }
 
 // ReadParagraphs reads a file and returns a slice of slices of strings, one for each line

@@ -11,7 +11,7 @@ func TestReadLines(t *testing.T) {
 }
 
 func TestRead(t *testing.T) {
-	assert.Equal(t, "1\n2\n3\n", Read("testdata/lines.txt"))
+	assert.Equal(t, "1\n2\n3", Read("testdata/lines.txt"))
 }
 
 func TestReadLinesMissingFilePanics(t *testing.T) {
