@@ -4,9 +4,10 @@ Go for main solutions again!
 
 ## Days
 
-| Day                                                                                                       | #1  | #1 Answer | #2  | #2 Answer |
-| --------------------------------------------------------------------------------------------------------- | --- | --------: | --- | --------: |
-| [Day 1: Dusty Shed](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day01/main.go) | 🌟  | 236505828 | 🌟  | 275757876 |
+| Day                                                                                                                 | #1  | #1 Answer | #2  | #2 Answer |
+| ------------------------------------------------------------------------------------------------------------------- | --- | --------: | --- | --------: |
+| [Day 1: Dusty Shed](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day01/main.go)           | 🌟  | 236505828 | 🌟  | 275757876 |
+| [Day 2: Fulminating Farmland](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day02/main.go) | 🌟  |      3895 | 🌟  |      6337 |
 
 ## Benchmarks
 
@@ -15,14 +16,16 @@ Using Go's built-in benchmarking with the [testing](https://pkg.go.dev/testing#h
 | Day |    #1 | #1 Memory |    #2 | #2 Memory | Time improvement\*  | Memory improvement\* |
 | --- | ----: | --------: | ----: | --------: | ------------------- | -------------------- |
 | 1   | 80299 |   58.0 kB | 79573 |   58.0 kB | `68,77%` / `65,86%` | `52,76%` / `52,76%`  |
+| 2   | 24622 |    3.0 kB | 16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
 
 Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to first solution. A negative memory improvement means the current solution allocates more than the first one did.
 
 ### Previous solutions
 
-| Day |     #1 | #1 Memory |     #2 | #2 Memory | Improvement | Link |
-| --: | -----: | --------: | -----: | --------: | ----------: | ---- |
-|   1 | 257121 |  122.8 kB | 233075 |  122.8 kB |    Baseline |      |
+| Day |     #1 | #1 Memory |     #2 | #2 Memory | Improvement | Link                                                                                                                           |
+| --: | -----: | --------: | -----: | --------: | ----------: | ------------------------------------------------------------------------------------------------------------------------------ |
+|   1 | 257121 |  122.8 kB | 233075 |  122.8 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/20c4dbdef85f1be869548dc99f52a21eb4adddc8/go/2026/puzzles/day01/main.go) |
+|   2 |  28471 |    9.6 kB |  80426 |   15.6 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/0e34c5e96c031713441a436c6beb9598c2b8935a/go/2026/puzzles/day02/main.go) |
 
 ## Running
 
