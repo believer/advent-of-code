@@ -45,12 +45,8 @@ const unknown = '?'
 //
 // Instruction 0 gets o and ?, instruction 2 gets ? and y. No conflicts.
 func fewestInstructions(barcode string) int {
-	// Reused for every instruction count, only the first
-	// instructionCount slots are used
-	instructions := make([]byte, len(barcode))
-
 	for instructionCount := 1; instructionCount <= len(barcode); instructionCount++ {
-		if canPrint(barcode, instructions[:instructionCount]) {
+		if canPrint(barcode, instructionCount) {
 			return instructionCount
 		}
 	}
@@ -58,26 +54,31 @@ func fewestInstructions(barcode string) int {
 	return len(barcode)
 }
 
-func canPrint(barcode string, instructions []byte) bool {
-	// All unknown
-	for slot := range instructions {
-		instructions[slot] = unknown
+func canPrint(barcode string, instructionCount int) bool {
+	for instruction := range instructionCount {
+		if !colorsAgree(barcode, instruction, instructionCount) {
+			return false
+		}
 	}
 
-	for position := range len(barcode) {
+	return true
+}
+
+// Check one instruction at a time by stepping over the positions it
+// prints. A wrong instruction count usually fails within the first few
+// positions of instruction 0, instead of after a full round of
+// instructions when checking position by position.
+func colorsAgree(barcode string, instruction, instructionCount int) bool {
+	var chosen byte = unknown
+
+	for position := instruction; position < len(barcode); position += instructionCount {
 		color := barcode[position]
 
-		if color == unknown {
-			continue
-		}
-
-		slot := position % len(instructions)
-
-		switch instructions[slot] {
-		case unknown:
-			instructions[slot] = color
-		case color:
-			// Same color already chosen, nothing to do
+		switch {
+		case color == unknown, color == chosen:
+			// Nothing new to check
+		case chosen == unknown:
+			chosen = color
 		default:
 			return false
 		}
