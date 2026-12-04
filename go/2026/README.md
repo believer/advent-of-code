@@ -8,15 +8,17 @@ Go for main solutions again!
 | ------------------------------------------------------------------------------------------------------------------- | --- | --------: | --- | --------: |
 | [Day 1: Dusty Shed](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day01/main.go)           | 🌟  | 236505828 | 🌟  | 275757876 |
 | [Day 2: Fulminating Farmland](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day02/main.go) | 🌟  |      3895 | 🌟  |      6337 |
+| [Day 3: Foggy Forest](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day03/main.go)         | 🌟  |       427 | 🌟  |      2675 |
 
 ## Benchmarks
 
 Using Go's built-in benchmarking with the [testing](https://pkg.go.dev/testing#hdr-Benchmarks) package. Computer is a 2021 MacBook Pro M1 Pro, 32 GB RAM.
 
-| Day |    #1 | #1 Memory |    #2 | #2 Memory | Time improvement\*  | Memory improvement\* |
-| --- | ----: | --------: | ----: | --------: | ------------------- | -------------------- |
-| 1   | 80299 |   58.0 kB | 79573 |   58.0 kB | `68,77%` / `65,86%` | `52,76%` / `52,76%`  |
-| 2   | 24622 |    3.0 kB | 16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
+| Day |    #1 | #1 Memory |      #2 | #2 Memory | Time improvement\*  | Memory improvement\* |
+| --- | ----: | --------: | ------: | --------: | ------------------- | -------------------- |
+| 1   | 80299 |   58.0 kB |   79573 |   58.0 kB | `68,77%` / `65,86%` | `52,76%` / `52,76%`  |
+| 2   | 24622 |    3.0 kB |   16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
+| 3   | 60048 |  143.5 kB | 7022463 |  143.5 kB |                     |                      |
 
 Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to first solution. A negative memory improvement means the current solution allocates more than the first one did.
 
