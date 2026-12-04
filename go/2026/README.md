@@ -18,16 +18,17 @@ Using Go's built-in benchmarking with the [testing](https://pkg.go.dev/testing#h
 | --- | ----: | --------: | ------: | --------: | ------------------- | -------------------- |
 | 1   | 80299 |   58.0 kB |   79573 |   58.0 kB | `68,77%` / `65,86%` | `52,76%` / `52,76%`  |
 | 2   | 24622 |    3.0 kB |   16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
-| 3   | 60048 |  143.5 kB | 7022463 |  143.5 kB |                     |                      |
+| 3   | 64386 |  143.5 kB | 2164723 |  143.5 kB | `-7,22%` / `69,17%` | `0,00%` / `0,00%`    |
 
 Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to first solution. A negative memory improvement means the current solution allocates more than the first one did.
 
 ### Previous solutions
 
-| Day |     #1 | #1 Memory |     #2 | #2 Memory | Improvement | Link                                                                                                                           |
-| --: | -----: | --------: | -----: | --------: | ----------: | ------------------------------------------------------------------------------------------------------------------------------ |
-|   1 | 257121 |  122.8 kB | 233075 |  122.8 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/20c4dbdef85f1be869548dc99f52a21eb4adddc8/go/2026/puzzles/day01/main.go) |
-|   2 |  28471 |    9.6 kB |  80426 |   15.6 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/0e34c5e96c031713441a436c6beb9598c2b8935a/go/2026/puzzles/day02/main.go) |
+| Day |     #1 | #1 Memory |      #2 | #2 Memory | Improvement | Link                                                                                                                           |
+| --: | -----: | --------: | ------: | --------: | ----------: | ------------------------------------------------------------------------------------------------------------------------------ |
+|   1 | 257121 |  122.8 kB |  233075 |  122.8 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/20c4dbdef85f1be869548dc99f52a21eb4adddc8/go/2026/puzzles/day01/main.go) |
+|   2 |  28471 |    9.6 kB |   80426 |   15.6 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/0e34c5e96c031713441a436c6beb9598c2b8935a/go/2026/puzzles/day02/main.go) |
+|   3 |  60048 |  143.5 kB | 7022463 |  143.5 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/5ab5d0f99da03d41d546d794f181d001a4bf42dc/go/2026/puzzles/day03/main.go) |
 
 ## Running
 
