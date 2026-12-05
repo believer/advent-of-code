@@ -15,74 +15,60 @@ func main() {
 }
 
 func part1(name string) int {
-	buttons := strings.Fields(files.Read(name))
-
-	seen := map[string]bool{"0": true}
-	frontier := []string{"0"}
+	buttons, frontier, seen := prep(name)
 
 	for range 3 {
-		next := []string{}
-
-		for _, display := range frontier {
-			for _, b := range buttons {
-				d := press(display, strings.Trim(b, "[]"))
-
-				if !seen[d] {
-					seen[d] = true
-					next = append(next, d)
-				}
-			}
-		}
-
-		frontier = next
+		frontier = microwave(frontier, buttons, seen)
 	}
 
-	sum := 0
-	for d := range seen {
-		sum += utils.MustIntFromString(d)
-	}
-
-	return sum
+	return sum(seen)
 }
 
 func part2(name string) int {
+	buttons, frontier, seen := prep(name)
+
+	for len(frontier) > 0 {
+		frontier = microwave(frontier, buttons, seen)
+	}
+
+	return sum(seen)
+}
+
+func prep(name string) ([]string, []string, map[string]bool) {
 	buttons := strings.Fields(files.Read(name))
 
 	seen := map[string]bool{"0": true}
 	frontier := []string{"0"}
 
-	for len(frontier) > 0 {
-		next := []string{}
+	return buttons, frontier, seen
+}
 
-		for _, display := range frontier {
-			for _, b := range buttons {
-				d := press(display, strings.Trim(b, "[]"))
+func microwave(frontier, buttons []string, seen map[string]bool) (next []string) {
+	for _, display := range frontier {
+		for _, b := range buttons {
+			d := press(display, strings.Trim(b, "[]"))
 
-				if !seen[d] {
-					seen[d] = true
-					next = append(next, d)
-				}
+			if !seen[d] {
+				seen[d] = true
+				next = append(next, d)
 			}
 		}
-
-		frontier = next
 	}
 
-	sum := 0
-	for d := range seen {
-		sum += utils.MustIntFromString(d)
-	}
-
-	return sum
+	return next
 }
 
 func press(display, instruction string) (output string) {
 	switch {
 	case instruction[:1] == "*":
-		output = strconv.Itoa(utils.MustIntFromString(display) * utils.MustIntFromString(instruction[1:]))
+		a := utils.MustIntFromString(display)
+		b := utils.MustIntFromString(instruction[1:])
+		output = strconv.Itoa(a * b)
 
 	case instruction[:1] == "/":
-		output = strconv.Itoa(utils.MustIntFromString(display) / utils.MustIntFromString(instruction[1:]))
+		a := utils.MustIntFromString(display)
+		b := utils.MustIntFromString(instruction[1:])
+		output = strconv.Itoa(a / b)
 
 	case strings.Contains(instruction, "->"):
 		change := strings.Split(instruction, "->")
@@ -111,4 +97,12 @@ func press(display, instruction string) (output string) {
 	}
 
 	return output
+}
+
+func sum(values map[string]bool) (sum int) {
+	for d := range values {
+		sum += utils.MustIntFromString(d)
+	}
+
+	return sum
 }
