@@ -10,6 +10,7 @@ Go for main solutions again!
 | [Day 2: Fulminating Farmland](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day02/main.go) | 🌟  |      3895 | 🌟  |      6337 |
 | [Day 3: Foggy Forest](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day03/main.go)         | 🌟  |       427 | 🌟  |      2675 |
 | [Day 4: Perilous Pier](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day04/main.go)        | 🌟  |      8023 | 🌟  |      1524 |
+| [Day 5: Rhythmic Factory](https://github.com/believer/advent-of-code/blob/master/go/2026/puzzles/day05/main.go)     | 🌟  |     17676 | 🌟  |  40180768 |
 
 ## Benchmarks
 
@@ -21,6 +22,7 @@ Using Go's built-in benchmarking with the [testing](https://pkg.go.dev/testing#h
 | 2   |  24622 |    3.0 kB |   16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
 | 3   |  64386 |  143.5 kB | 2164723 |  143.5 kB | `-7,22%` / `69,17%` | `0,00%` / `0,00%`    |
 | 4   | 180250 |  115.4 kB |  177445 |  135.9 kB | `0,87%` / `85,57%`  | `0,00%` / `13,11%`   |
+| 5   |  28361 |   12.2 kB | 5074295 | 2236.8 kB |                     |                      |
 
 Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to first solution. A negative memory improvement means the current solution allocates more than the first one did.
 
