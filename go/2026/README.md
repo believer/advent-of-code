@@ -22,7 +22,7 @@ Using Go's built-in benchmarking with the [testing](https://pkg.go.dev/testing#h
 | 2   |  24622 |    3.0 kB |   16573 |    3.0 kB | `13,52%` / `79,39%` | `68,34%` / `80,65%`  |
 | 3   |  64386 |  143.5 kB | 2164723 |  143.5 kB | `-7,22%` / `69,17%` | `0,00%` / `0,00%`    |
 | 4   | 180250 |  115.4 kB |  177445 |  135.9 kB | `0,87%` / `85,57%`  | `0,00%` / `13,11%`   |
-| 5   |  28361 |   12.2 kB | 5074295 | 2236.8 kB |                     |                      |
+| 5   |  16347 |    4.6 kB |  467546 |  261.9 kB | `42,36%` / `90,79%` | `62,30%` / `88,29%`  |
 
 Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to first solution. A negative memory improvement means the current solution allocates more than the first one did.
 
@@ -34,6 +34,7 @@ Times are ns/op and memory is B/op allocated (from `-benchmem`). \* compared to 
 |   2 |  28471 |    9.6 kB |   80426 |   15.6 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/0e34c5e96c031713441a436c6beb9598c2b8935a/go/2026/puzzles/day02/main.go) |
 |   3 |  60048 |  143.5 kB | 7022463 |  143.5 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/5ab5d0f99da03d41d546d794f181d001a4bf42dc/go/2026/puzzles/day03/main.go) |
 |   4 | 181825 |  115.4 kB | 1229674 |  156.4 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/f61ce54685d1152749f2a94f496edf781f223215/go/2026/puzzles/day04/main.go) |
+|   5 |  28361 |   12.2 kB | 5074295 | 2236.8 kB |    Baseline | [Link](https://github.com/believer/advent-of-code/blob/0c5112622337ab67933883c0fb250a494b47d2ca/go/2026/puzzles/day05/main.go) |
 
 ## Running
 
